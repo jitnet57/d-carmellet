@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String?   @unique
+  name      String
+  phone     String
+  role      String    @default("CUSTOMER") // "ADMIN" | "CUSTOMER"
+  inquiries Inquiry[]
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  type      String   // "WEDDING" | "CATERING" | "GENERAL"
+  message   String
+  status    String   @default("OPEN") // "OPEN" | "IN_PROGRESS" | "CLOSED"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  type        String   // "WEDDING" | "CATERING"
+  date        String   // ISO date string e.g. "2024-09-04"
+  timeSlot    String   // e.g. "11:00-16:00"
+  status      String   @default("PENDING") // "PENDING" | "CONFIRMED" | "CANCELLED"
+  guestCount  Int      @default(50)
+  totalPrice  Int      @default(0)
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Slot {
+  id        String   @id @default(cuid())
+  date      String   // ISO date string e.g. "2024-09-04"
+  name      String   // "L'Aube Session", "Crépuscule Session", "Minuit Private"
+  startTime String   // "11:00"
+  endTime   String   // "16:00"
+  status    String   @default("OPEN") // "OPEN" | "SELECTED" | "RESERVED"
+  price     Int      @default(8500000)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@unique([date, name])
+}

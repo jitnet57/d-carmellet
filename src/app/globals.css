@@ -1,0 +1,49 @@
+/* ─── Pretendard Font ─────────────────────────────── */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import "tailwindcss";
+
+/* ─── De Karmeliet Brand Tokens ──────────────────── */
+@theme inline {
+  /* Colors */
+  --color-cream:        #FCFAED;
+  --color-forest:       #061B0E;
+  --color-gold:         #745B21;
+  --color-forest-mid:   #1B3022;
+  --color-forest-light: #2D4A36;
+  --color-surface:      #F0EEE2;
+  --color-surface-high: #E5E3D7;
+  --color-muted:        #434843;
+  --color-border:       #C3C8C1;
+  --color-white:        #ffffff;
+
+  /* Typography */
+  --font-sans: 'Pretendard', -apple-system, sans-serif;
+
+  /* Spacing extras */
+  --spacing-section: 7rem;
+}
+
+/* ─── Base ────────────────────────────────────────── */
+:root {
+  --background: #FCFAED;
+  --foreground: #061B0E;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Utilities ───────────────────────────────────── */
+.font-serif-italic {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+}
+
+/* smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
